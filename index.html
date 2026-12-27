@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>搓手游戏 · 出招手册</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;font:16px/1.7 "Microsoft YaHei",system-ui,sans-serif;color:#201f1b;background:#faf8f0;--red:#e83e24;--line:2px solid #201f1b}button,input,select{font:inherit;color:inherit;border:var(--line);background:#fffdf7;border-radius:8px;padding:7px 14px}button,select{cursor:pointer}button:hover,summary:hover{color:var(--red)}button.active,.go{background:#201f1b;color:white}a{text-decoration:none;color:inherit}a:hover{color:var(--red)}.wrap{width:min(1160px,91%);margin:auto}header{background:#faf8f0f7;border-bottom:var(--line);position:sticky;top:0;z-index:5}nav,.flex,.tabs,.logo{display:flex;align-items:center;gap:12px}nav{height:72px;justify-content:space-between}.logo{font-size:21px;font-weight:950;letter-spacing:-1px}.logo i,.num{background:var(--red);color:white;display:inline-block;transform:skew(-9deg);font:bold italic 20px/34px Arial;text-align:center;padding:0 10px;border-radius:4px}.links{display:flex;gap:34px;font-weight:700;font-size:15px}.go{padding:8px 18px;border-radius:7px;font-weight:bold}.go:hover{background:var(--red);color:white}.hero{border-bottom:var(--line);background:#ffdb50;overflow:hidden}.hero .wrap{position:relative;min-height:375px;display:flex;align-items:center}.art{width:59%;position:absolute;right:-4%;top:50%;transform:translateY(-50%)}.copy{z-index:1;padding:42px 0}.eyebrow{font:900 13px/1.4 Consolas,monospace;letter-spacing:2px}h1{font-size:clamp(60px,7.2vw,100px);line-height:1.12;letter-spacing:-5px;margin:14px 0;font-weight:1000;transform:skew(-7deg);-webkit-text-stroke:2px}h1 b{color:var(--red)}.copy p{font-weight:650;font-size:18px;margin:0 0 24px}.cta{display:inline-flex;background:var(--red);color:white;font-weight:bold;border:var(--line);padding:10px 21px;box-shadow:4px 4px #201f1b;border-radius:7px;gap:24px}.cta:hover{transform:translate(2px,2px);color:white;box-shadow:2px 2px #201f1b}.textlink{margin-left:24px;font-weight:800;border-bottom:2px solid}
+section{padding:44px 0;border-bottom:1px solid #c2bcab}.flex{justify-content:space-between;flex-wrap:wrap}h2{margin:0;font-size:31px;letter-spacing:-1px;display:flex;gap:14px;align-items:center}h3{margin:0;font-size:20px}.tabs{flex-wrap:wrap;gap:7px}.tabs button{font-weight:650;font-size:15px}p{margin:10px 0;color:#49473f}.rules{margin:12px 0 20px}.filter{margin-bottom:18px}.filter button{border:0;border-radius:20px;padding:5px 14px;background:transparent}.filter button.active{background:#201f1b}input{width:220px;padding:7px 12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card,details,.panel{background:#fffef9;border:var(--line);border-radius:11px;padding:20px;box-shadow:3px 3px #201f1b}.card{border-top:6px solid var(--accent,#201f1b);position:relative}.card .flex{justify-content:start;gap:13px}.code{font:bold italic 25px/50px Arial;background:var(--light);color:#201f1b;border:var(--line);border-radius:8px;min-width:54px;padding:0 8px;text-align:center}.cost{margin-left:auto;font-size:14px;font-weight:800}.cost:before{content:'◆';color:#dc4328;margin-right:4px}.card p{font-size:15px;margin-bottom:0}.note{font-size:14px;color:#676458;margin-top:18px}summary{cursor:pointer;font-weight:bold;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary:after{content:'＋';margin-left:auto}details[open] summary:after{content:'－'}details{margin-top:14px;padding:14px 19px;box-shadow:none}details b,.red{color:#bf321e}.panel{margin-top:18px;background:#fff1bb}.panel .tabs{gap:14px}#result{margin:15px 0 0;font-weight:bold}.tag{font:700 15px Consolas,monospace;background:#ffdf64;padding:5px 8px;border-radius:4px}.stack{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}.comic{background:#22211d;color:white;border:var(--line);padding:20px;border-radius:10px}.comic strong{color:#ffdb50;font:italic bold 23px/1.6 Consolas,monospace;display:block;margin-bottom:10px}.comic p{color:#e5e2d8;font-size:15px}.comic em{font-style:normal;color:#ffdb50}footer{padding:32px 0}.timeline{margin-top:16px}.row{display:flex;gap:18px;padding:14px 0;border-bottom:1px dashed #bcb7a9}.row b{min-width:98px;color:#b32c19;font-family:Consolas,monospace;font-size:18px}select{max-width:100%}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #4488dd}
+@media(max-width:950px){.grid{grid-template-columns:1fr 1fr}.links{gap:15px}.copy p{font-size:15px}.art{width:53%}.hero .wrap{min-height:310px}}
+@media(max-width:730px){header{position:static}html{scroll-padding-top:10px}nav{height:auto;flex-wrap:wrap;padding:12px 0;gap:10px}.links{order:3;width:100%;overflow:auto;gap:19px;font-size:14px;white-space:nowrap}.go{padding:5px 12px}.hero .wrap{display:block}.copy{padding:26px 0 0}.art{position:relative;width:108%;right:4%;transform:none;display:block;margin:-3% 0 -4%}.grid,.stack{grid-template-columns:1fr}section{padding:28px 0}.tabs{gap:4px}.tabs button{padding:6px 10px;font-size:14px}.filter input{width:100%}h2{font-size:27px}.row{gap:8px}.row b{min-width:75px;font-size:15px}.textlink{margin-left:16px}.card{padding:16px}.copy p{margin-bottom:16px}h1{letter-spacing:-3px}.panel .tabs{display:grid;grid-template-columns:1fr auto 1fr;gap:7px}.panel select{min-width:0;padding:6px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:730px){.art{margin:12px 0 0}}
+#editionBox{display:block;margin-top:14px;font-size:14px;font-weight:700}#editionBox[hidden]{display:none}#edition{padding:4px 9px}.code{font-size:clamp(19px,2vw,25px)}.panel .tabs:first-child{display:flex;flex-wrap:wrap}
+</style>
+<header><nav class="wrap"><a class="logo" href="#"><i>✦</i> 搓手游戏</a><div class="links"><a href="#moves">动作图鉴</a><a href="#lab">对招台</a><a href="#tactics">策略流派</a><a href="#stories">冥场面</a><a href="#log">更新日志</a></div><a class="go" href="#start">新手入门 ↗</a></nav></header>
+<div class="hero"><div class="wrap"><div class="copy"><div class="eyebrow">✦ &nbsp; HAND GAME &nbsp; / &nbsp; 玩家手册</div><h1>搓手游戏<b>!</b></h1><p>搓手蓄气，同时出招。猜猜谁先喊「掉！」</p><a class="cta" href="#moves">查招式 <span>↓</span></a><a class="textlink" href="#stories">看冥场面 ↗</a></div>
+<svg class="art" viewBox="0 0 680 420" aria-label="红蓝两拳相撞的漫画插画" role="img">
+<defs><pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="#ec9d21"/></pattern>
+<g id="hand" stroke="#201f1b" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-16 196L133 158 154 260 -16 305Z" fill="currentColor"/>
+<path d="M-10 278L130 216 152 260 -10 304Z" fill="#201f1b"/>
+<path d="M108 171L153 148 180 263 126 274Z" fill="#fffaf0"/>
+<path d="M149 161Q171 130 212 124L270 118Q294 119 296 141L300 220Q298 253 270 260L211 273Q180 276 158 255L136 188Z" fill="#fffaf0"/>
+<path d="M167 248Q190 262 216 251L282 231 293 238Q284 262 244 264L208 273Q187 273 167 256" fill="#f2b18a" stroke="none"/>
+<path d="M252 123Q244 107 267 104L288 103Q308 104 308 123L308 142Q308 154 298 157Q318 156 317 178L315 191Q315 202 304 204Q315 206 311 226Q310 238 294 240Q295 259 274 263L253 265Q234 262 234 248L235 233Q218 224 226 200Q212 184 225 162L236 153Z" fill="#fffaf0"/>
+<path d="M298 157L268 159M304 204L259 206Q246 204 242 194M294 240L247 240 235 233" fill="none"/>
+<path d="M157 159L183 123Q192 108 214 108L245 112 273 144Q282 160 266 171Q249 186 232 170L213 155Q215 201 184 216" fill="#fffaf0"/>
+<path d="M229 170L212 155Q218 199 189 215Q226 216 229 170Z" fill="#201f1b"/>
+<path d="M205 125L222 128M144 240L147 254M153 236L157 251M68 201L106 190M38 221L92 205" fill="none" stroke-width="4"/>
+</g></defs>
+<ellipse cx="338" cy="210" rx="295" ry="174" fill="url(#dots)"/>
+<path fill="#201f1b" d="M8 69L236 143 94 61 280 131 263 4 329 118 403 12 385 138 643 52 461 149 673 121 454 207 626 348 417 259 446 405 350 283 297 409 280 279 40 385 196 259 1 326 135 200Z"/>
+<path fill="#fffaf0" d="M105 107L288 162 280 62 333 144 382 61 357 177 566 105 408 206 529 292 379 243 424 359 345 257 307 353 299 239 128 323 245 214Z"/>
+<g transform="rotate(12 310 183)" color="#ee4026"><use href="#hand"/></g>
+<g transform="translate(680 0) scale(-1 1) rotate(12 310 183)" color="#3b83e9"><use href="#hand"/></g>
+<path d="M338 113L307 206 335 198 326 262 374 168 347 177 363 119Z" fill="#ffdc47" stroke="#201f1b" stroke-width="5"/>
+<g fill="#fffaf0" stroke="#201f1b" stroke-width="4"><path d="M133 20l7 20 20 7-20 6-7 20-6-20-20-6 20-7Z"/><path d="M531 302l6 17 18 6-18 6-6 18-6-18-18-6 18-6Z"/></g>
+<g transform="translate(276 301) rotate(-8)"><rect width="130" height="53" fill="#ee4026" stroke="#201f1b" stroke-width="5"/><text x="65" y="38" fill="white" font-size="32" font-weight="1000" text-anchor="middle">掉！</text></g></svg></div></div>
+<main class="wrap">
+<section id="moves"><div class="flex"><h2><span class="num">01</span>动作图鉴</h2><div id="versions" class="tabs"></div></div>
+<label id="editionBox">II 代规则　<select id="edition" aria-label="II 代规则版本"></select></label>
+<p class="rules" id="intro"></p>
+<details id="eatRules" style="margin:0 0 18px"><summary>吃的结算 · 同吃同死，黑白不同吃</summary>
+<p><b>2.0 吃（e）</b>　花 2 气，吃掉所有 g 和指向自己的攻击费用。每个 x 只计 1 气。τ 正常结算。除 s、r 击杀以及同吃同死外，其他玩家本轮不会出局。</p>
+<p><b>2.1 黑白吃</b>　黑吃只收 g，不能挡 a。白吃只收指向自己的攻击费用，并保留全场免出局效果。两者都怕 s。出现白吃时，其他人也会受到全场保护。</p>
+<p><b>同吃同死</b>　同轮多人出同一种吃，这些人全部出局，吃的效果仍然生效。两名黑吃同时出现，场上 g 仍被吃掉。一黑一白是两种动作，不触发同吃同死。</p>
+<p><b>2.1.2 起</b>　黑吃照旧吃 g，还会打断全场 τ 和 m 的结算。比如场上有 2 个 g、1 个 τ、1 个 m，单个黑吃可收 4 气，扣除费用净赚 2 气。</p></details>
+<div class="flex filter"><div class="tabs" id="cats"></div><input id="search" type="search" placeholder="搜索代号或招名…" aria-label="搜索动作"></div>
+<div class="grid" id="cards" aria-live="polite"></div>
+<details id="start"><summary>怎么开始？从第一回合到胜负结算</summary>
+<p>选好版本，各自记下气数和生命。约定同一节奏搓手，喊出代号并同时亮招。需要指人的招式同时指定目标，不能看到别人出招后再改。原名「拍手游戏」，因为拍手声太响改名为「搓手游戏」。</p>
+<p>每人每轮选一个动作，先检查气够不够，再扣费并同时结算。即使被击杀，本回合的动作仍生效。多人互攻按每一对玩家分别比较。只剩一人则获胜，全员出局则平局。</p>
+<p><b>第一局可以试试</b>　两人都选 II 代，0 气开局。甲出 g，乙对甲出 τ，甲仍为 0 气，乙变成 1 气。下一轮乙可以出 a1，甲可以免费出 d1 抵挡。</p>
+</details><details><summary>多人补充规则 · 双目标攻击、膜拜回路与 x</summary><p>II 代可以对两名不同对手各出一次攻击，等级独立选择，费用相加。比如 a2＋a3 花 5 气。一路被反弹，不影响另一路命中。III 代沿用单目标普通攻击。</p><p>II 代 2.3 起，A 膜 B、B 膜 C、C 膜 A 构成三人回路，每人 +2 气。D 只指向 A 不入环，不能分成。不同回路分别结算。III 代仅两人互膜各 +1。</p><p>II、III 代剩至少三人可出 x。两名玩家同时出 x，彼此抵消，对第三人的攻击照常结算。III 代若有两人反弹，使用者累计受到 2 点伤害。</p></details></section>
+<section id="lab"><h2><span class="num">02</span>对招台</h2>
+<p>试试两招相遇时会发生什么。仅演示单挑一回合，双方都指向对方，默认此前没有复活过。</p>
+<div class="panel"><div class="tabs"><select id="game" aria-label="对招版本"></select><b> · </b><span id="state"></span></div>
+<div class="tabs" style="margin-top:15px"><select id="left" aria-label="甲出招"></select><b>VS</b><select id="right" aria-label="乙出招"></select></div><div id="result" aria-live="polite"></div></div></section>
+<section id="tactics"><h2><span class="num">03</span>策略流派</h2><p>点开招式组合，看看什么时候该出手，什么时候该收手。流派代号是玩家的打法约定。</p><div id="plans" class="stack"></div></section>
+<section id="stories"><h2><span class="num">04</span>冥场面</h2><p>以下均为 II 代 2.3.1 多人局，按同时出招结算。假设所有人都有足够的气。</p><div class="grid" id="scenes"></div></section>
+<section id="log"><h2><span class="num">05</span>更新日志</h2><p>II 和 III 分开看。III 代没有吃、黑吃或白吃。III 代暂未实行 2.3 的膜拜更新，也没有 it。</p><div class="timeline" id="history"></div></section>
+</main><footer class="wrap flex"><b>搓手游戏　✦　玩家手册</b><a href="#">回到顶部 ↑</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+const versions=['0 代','I 代','II 代','III 代']
+const intro=['0.0 · 0 气开局，击杀即出局。只能用 g、a1、d1，不能连续四轮出 d1。','1.1 · 0 气开局，击杀即出局。掏空会扣气，扣到负数就出局。','2.3.1 · 0 气开局，击杀即出局。支持膜拜回路、倒赞和双目标攻击。','3.0.1 · 2 生命、0 气开局，生命 ≤ 0 出局。特殊动作的击杀和自损都改为生命减半，向下取整。']
+const editions=['2.0','2.1','2.1.1','2.1.2','2.2','2.2.1','2.2.2','2.3','2.3.1']
+let ed=8
+const colors={吃类:['#3b587d','#d7e7fa'],经济:['#238865','#c1efd7'],生命:['#da457c','#ffd8e4'],攻击:['#ef4829','#ffd4c2'],防御:['#3172d4','#cee4ff'],反弹:['#7956ca','#e4dbff'],特殊:['#de9921','#ffe6a3']}
+function catalog(v){
+ const list=[],III=v===3,hit=III?'使对方生命减半（向下取整）':'击杀对方',fail=III?'自己生命减半（向下取整）':'自己出局'
+ function add(id,name,cost,cat,desc){list.push({id,name,cost,cat,desc})}
+ add('g','集气',0,'经济','获得 1 气。'+(v?'若被掏成功，本轮不加气。':''))
+ if(v)add('τ','掏',0,'经济','指定一人。对方出 g，夺走本次 1 气。'+(v===1?'否则自己 −1 气，负气出局。':'否则不扣气，遇到 c 按剁结算。'))
+ if(v>=2){
+ add('c','剁',0,'经济','有人对你出 τ，若其有气就转给你 1 气，否则你 +2 气。按掏你的人分别计算。')
+ add('m','膜拜',0,'经济',III||ed<7?'指定一人。膜到任意防御 +1 气，反弹 +2 气。两人互膜各 +1 气。':'指定一人。膜到 d1～3 分别 +1/2/3 气，b1～3 分别 +2/4/6 气。回路内每人获得（人数−1）气，膜到 it 出局。')}
+ if(III)add('revive','复活','2, 2, 3…','生命','生命 +1。第 n 次花 max(2,n) 气，受伤不会重置次数。要在出局前使用。')
+ for(let i=1;i<=[1,3,6,6][v];i++)add('a'+i,i===5?'攻击 · 掉！':'攻击 '+i,i,'攻击','指定一人，命中'+(III?'造成 '+i+' 点伤害。':'即击杀。')+(i===5?'做砍的动作，喊「掉！」':'对攻同级抵消，高级压制低级。'))
+ if(v>=2)add('x','全场攻击','人数−1','攻击','仅限至少 3 人存活。对每名对手发动 1.5 级攻击，'+(III?'每人受到 1 点伤害，反弹叠加。':'命中即击杀。')+'分路结算。')
+ for(let i=1;i<=[1,2,3,3][v];i++){
+ let max=v===0?1:v===1&&i===2?3:2*i
+ add('d'+i,'防御 '+i,v===1&&i===2?2:i-1,'防御','挡住所有指向你的 '+(max===1?'a1':'a1～a'+max)+(v>=2?' 和 x':'')+'。'+(v===0?'不能连续出四轮。':i===3?'小心被 p 劈。':'超出范围的攻击会穿透。'))}
+ if(v>=2){
+ for(let i=1;i<=3;i++)add('b'+i,'反弹 '+i,i,'反弹','反弹指向你的 a1～a'+2*i+' 和 x。'+(III?'攻击者承受原伤害。':'攻击者出局。')+'小心 s 和 p。')
+ add('s','剪刀',0,'特殊',(III?'针对所有出 b 的人，逐一':'针对所有反弹者和吃类玩家，逐一')+hit+'。')
+ if(III||ed>=4)add('r','石头',!III&&ed===4?1:0,'特殊',(!III&&ed<6?'针对全体。':'指定至多两人。')+'对出 s 的目标，'+hit+'。')
+ add('p','劈',0,'特殊','指定一人。对方出 b 或 d 则'+hit+'；否则'+fail+'。')
+ add('cl','鼓掌',0,'特殊','指定一人。对方出 τ 或 m 则'+hit+'；否则'+fail+'。')
+ add('t','点赞',0,'特殊','指定一人。对方出 g，将其气数清零（含本次），自己 +1 气。否则'+fail+'。')
+ if(!III&&ed===8)add('it','倒赞',0,'特殊','嘲讽性空过。所有对你出 m 的玩家出局。猜错不自损，但不能防攻击。')}
+ if(v===2){
+ const shield='吃掉指向你的攻击费用，每个 x 算 1 气。全场免出局，剪刀、石头击杀及同吃同死除外。'
+ if(ed===0)add('e','吃',2,'吃类','收走全场 g 的收益，τ 正常结算。'+shield+'怕 s。')
+ else{
+ add('black-e','黑吃',2,'吃类','收走全场 g 的收益。'+(ed>=3?'另打断 τ、m 的结算，每名出 τ 或 m 的玩家再给你带来 1 气。':'τ 正常结算。')+'不防攻击，怕 s。同色同死。')
+ add('white-e','白吃',ed===1?2:3,'吃类',shield+'不吃 g，怕 s。同色同死。')
+ }
+ if(ed===7)list.find(x=>x.id==='m').desc=list.find(x=>x.id==='m').desc.replace('，膜到 it 出局','')
+ }
+ return list
+}
+let v=2,cat='全部'
+function cards(){
+ const q=$('search').value.trim().toLowerCase()
+ const data=catalog(v).filter(a=>(cat==='全部'||cat===a.cat)&&(a.id+a.name+(a.id==='τ'?'tao tau':'')).includes(q))
+ $('cards').innerHTML=data.map(a=>'<article class="card" style="--accent:'+colors[a.cat][0]+';--light:'+colors[a.cat][1]+'"><div class="flex"><span class="code">'+a.id+'</span><h3>'+a.name+'</h3><span class="cost">'+a.cost+' 气</span></div><p>'+a.desc+'</p></article>').join('')||'<p>没有对应动作，试试切换版本或类别。</p>'
+}
+function buttons(id,items,chosen,fn){
+ $(id).replaceChildren(...items.map(x=>{const b=document.createElement('button');b.textContent=x;b.className=x===chosen?'active':'';b.setAttribute('aria-pressed',x===chosen);b.onclick=()=>fn(x);return b}))
+}
+function render(){
+ buttons('versions',versions,versions[v],x=>{v=versions.indexOf(x);cat='全部';$('search').value='';render();$('game').value=v;setup()})
+ buttons('cats',['全部',...new Set(catalog(v).map(x=>x.cat))],cat,x=>{cat=x;render()})
+ $('editionBox').hidden=v!==2
+ $('intro').textContent=v===2?editions[ed]+' · '+catalog(2).length+' 种动作。0 气开局。'+(ed===0?'吃同时收集气和攻击。':'黑吃管经济，白吃管攻击。')+' 吃类结算优先看下方说明。':intro[v]
+ $('eatRules').hidden=v!==2
+ cards()
+}
+$('search').oninput=cards
+function side(x,y,w){
+ const a=z=>z[0]==='a'?+z[1]:0,db=z=>/^[db][123]$/.test(z),limit=z=>w===1&&z==='d2'?3:2*z[1]
+ let h=w===3?2:1,e=6-(x==='revive'?2:catalog(w).find(z=>z.id===x).cost)
+ const eats=z=>['e','black-e','white-e'].includes(z),shield=z=>z==='e'||z==='white-e'
+ if(eats(x)&&x===y||eats(x)&&y==='s')return '出局'
+ if(shield(x))e+=a(y)
+ if((x==='e'||x==='black-e')&&y==='g')e++
+ if(x==='black-e'&&ed>=3&&['τ','m'].includes(y))e++
+ if(x==='revive')h++
+ if(a(y)>a(x)&&!(db(x)&&limit(x)>=a(y)))h-=a(y)
+ if(a(x)&&y[0]==='b'&&limit(y)>=a(x))h-=a(x)
+ if(y==='s'&&x[0]==='b'||y==='r'&&x==='s'||y==='p'&&db(x)||x==='p'&&!db(y)||y==='cl'&&['τ','m'].includes(x)||x==='cl'&&!['τ','m'].includes(y)||x==='t'&&y!=='g'||x==='m'&&y==='it')h=Math.floor(h/2)
+ if(x==='g')e=y==='t'?0:e+Number(!['τ','e','black-e'].includes(y))
+ if(x==='τ')e+=y==='g'?1:w===1||y==='c'?-1:0
+ if(x==='c'&&y==='τ'||x==='t'&&y==='g')e++
+ if(x==='m')e+=y==='m'?1:db(y)?(y[0]==='b'?2:1)*(w===2&&ed>=7?+y[1]:1):0
+ if(shield(x)||shield(y))h=1
+ return h<=0?'出局':(w===3?h+' 生命 · ':'')+e+' 气'
+}
+function duel(){
+ const x=$('left').value,y=$('right').value,w=+$('game').value,A=side(x,y,w),B=side(y,x,w)
+ $('result').textContent='甲　'+A+'　 /　乙　'+B+'　 ·　'+(A==='出局'?B==='出局'?'平局':'乙胜':B==='出局'?'甲胜':'双方存活')
+}
+function setup(){
+ const w=+$('game').value
+ $('state').textContent='双方 6 气'+(w===2?' · '+editions[ed]:'')+(w===3?'、2 生命':'')
+ for(const id of ['left','right']){
+ $(id).innerHTML=catalog(w).filter(a=>a.id!=='x').map(a=>'<option value="'+a.id+'">'+a.id+' '+a.name+'</option>').join('')
+ $(id).onchange=duel}
+ $('left').value=['a1','a3','a5','a4'][w];$('right').value=['d1','d2','b3','a3'][w];duel()
+}
+$('game').innerHTML=versions.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')
+$('edition').innerHTML=editions.map((x,i)=>'<option value="'+i+'">'+x+'</option>').reverse().join('')
+ $('game').value=2
+ function refresh(){cat='全部';$('search').value='';render();setup()}
+ $('game').onchange=()=>{v=+$('game').value;refresh()}
+ $('edition').onchange=()=>{ed=+$('edition').value;refresh()}
+ setup();render()
+function openStart(){if(location.hash==='#start')$('start').open=true}
+window.addEventListener('hashchange',openStart);openStart()
+
+const strategies=[
+['II','τa / τg · 掏完怎么办','掏中 g 后，τa 下一轮偏向 a1，抓对手继续集气。τg 偏向 g，利用对手可能出 d1 的机会。对手猜到 τg，可以回手掏或点赞。'],
+['II','回手 τ / τp','被掏后立刻出 τ，专抓对方下一轮 g。反过来，掏成功后若确信对手会防御或反弹，可用 τp 劈他。猜错 p 直接出局。'],
+['II','τmτ · 初见杀','对方依次出 g、d1、g，你依次掏、膜、掏，0 对 0 变成 3 对 0，再用 a3 收尾。前一步没成功就放弃连招。三步都怕 cl。'],
+['II','2AA · 双枪扫射','恰好 2 气时，对两人各出 a1。剩 3 人改用 x，同样花费就能压制 a1。两路都要当心 b1。'],
+['II','Anti-2AA · 等他开枪','有对手恰好 2 气，自己至少 1 气时提高 b1 频率。若另外两人都出 x，一次反弹就能双杀。'],
+['II','2S / 2ASA · 假双枪','用 2 气做诱饵，出 s 剪掉所有反弹者。2ASA 在 s 和双 a1 间随机切换，避免连续出 s 被石头砸中。'],
+['II','B3IT · 骗膜流','展示几次高等级反弹，再出 it 反制想膜拜你的对手。遇到直接攻击，倒赞没有保护。'],
+['III','3A · 三气速攻','3 气时用 a3，穿透免费防御与 b1。对手拥有 2 气时就能出 b2。多人局也可用 2A-Once，仅一次对 2 生命目标出 a2。'],
+['III','4RR · 双复活流','连续集到 4 气，花 2＋2 连续复活，争取达到 4 生命。攒气受伤仍存活时，可用手里的 3～4 气优先反击伤害来源。'],
+['III','Anti-4RR · 点赞打断','发现有人连续三次 g，下一轮用 t 清空他的气。对方若改出其他动作，你会损失一半生命。'],
+['III','4RR3A / 4RR4A','双复活成功后，3A 在 3 气时偏向 a3。4A 主动攒到 4 气，优先用 a4 攻击 4 生命对手。两者都怕 b2。'],
+['III','4RRD2 · 不要过来流','每有一名至少 3 气的对手，就给 d2 概率增加约定的百分点，封顶 100%。伪装版 D2+ 遇到 5 气威胁时改用 b3，但要先留够 3 气。'],
+['III','4RR5A / 5A+ · 掉流','双复活后攒到 5 气，用 a5 穿透 d2 和 b2。精准掉流优先找历史 d2 频率最高的人，并列时先找 4 生命且不足 3 气的对手。']]
+$('plans').innerHTML=strategies.map(([v,n,p])=>'<details><summary><span class="tag">'+v+'</span>'+n+'</summary><p>'+p+'</p></details>').join('')
+const scenes=[
+['黑吃 × 黑吃 × g','同吃同死','甲乙同时黑吃，丙集气。甲乙一起出局，丙的气也被吃掉。','丙胜，没攒到气。'],
+['黑吃 × 白吃 × a3','黑白配','甲黑吃，乙白吃，丙对乙出 a3。乙收走 3 气，甲乙不同死。','三人存活。'],
+['x × x × b1','一口气双杀','甲乙同时出 x，彼此抵消。丙用 b1 把两路都弹回去。','丙胜，花费 1 气。'],
+['x × x × x','三个人，六口气','三人都攒到 2 气，同时发动全场攻击。每一对攻击都抵消。','全员存活，经济归零。'],
+['x × x × d1','免费的快乐','甲乙互相抵消，丙的 d1 一次挡住两人。','甲乙共花 4 气，丙没花钱。'],
+['x × d1 × p','害人精','乙用 d1 挡住甲的 x。丙指着乙出 p，劈死乙，自己也被 x 击杀。','甲胜。丙帮了个大忙。'],
+['x × b1 × p','无人生还 · 劈版','甲的 x 杀丙，丙的 p 劈乙，乙的 b1 反杀甲。','每人一杀，全员平局。'],
+['x × b1 × s','无人生还 · 剪刀版','乙反弹甲的 x，却被丙剪死。丙也躲不过甲的 x。','三人同时出局。'],
+['m → m → m → ↺','膜拜一圈，回到原点','三人从 0 气开始闭环膜拜，各得 2 气。下一回合全员 x。','两轮过去，还是 0 气。'],
+['m → it ← m','集体翻车','甲乙都想蹭丙的 b3，没想到丙伸出拇指，缓缓朝下。','丙零消耗双杀。'],
+['a5 + a5 → b3 × 2','掉！掉！','甲花 10 气同时砍乙和丙。两人同时亮出 b3。','甲：我掉了。']]
+$('scenes').innerHTML=scenes.map(([x,n,p,r])=>'<article class="comic"><strong>'+x+'</strong><h3>'+n+'</h3><p>'+p+'</p><em>'+r+'</em></article>').join('')
+const log=[['3.0.1','本代没有吃类动作。首次复活费用提高到 2 气。当前依次为 2、2、3、4……'],['3.0','生命更新。不含吃类动作。初始 2 生命，引入 revive。攻击按等级造成伤害，特殊动作改为生命减半。'],['2.3.1','加入 it 倒赞，膜拜倒赞者直接出局。'],['2.3','膜拜更新。防御与反弹收益乘以等级。两人互膜扩展为任意有向回路，每位成员获得回路人数减一的气。'],['2.2.2','石头从针对全体改为最多指定两人。'],['2.2.1','石头费用降为 0 气。'],['2.2','石头更新。加入 r，花 1 气砸剪刀。'],['2.1.2','黑吃仍吃 g，另打断 τ 和 m 的结算，每名出 τ 或 m 的玩家使黑吃者 +1 气。'],['2.1.1','白吃从 2 气涨到 3 气，黑吃仍为 2 气。'],['2.1','黑白吃更新。e 拆成 black-e（黑吃）与 white-e（白吃），起初都花 2 气，均被剪刀克制。黑吃收 g，不防攻击；白吃收攻击并保留全场保护。一黑一白不同死。'],['2.0','大更新。共 22 种动作。新增 e（吃），2 气收全场 g 和指向自己的攻击费用，x 每次算 1 气。τ 正常结算。除剪刀、石头击杀和同吃同死外，全场不出局。同吃仍生效。剪刀可杀吃。2.0 至 2.2 系列中两人互膜各得 1 气。'],['1.1','掏更新。加入 τ。'],['1.0','动作增加至 6 种。'],['0.0','最初的 g、a1、d1。不能连续四轮使用 d1。'],['补充规则','多人局 x 适用 II、III 代，双目标攻击适用 II 代。两项的具体加入版本未标明。']]
+$('history').innerHTML=log.map(([x,p])=>'<div class="row"><b>'+x+'</b><span>'+p+'</span></div>').join('')
+</script></html>

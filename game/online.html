@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>搓手游戏 · II 代联机对战</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;font:16px/1.7 "Microsoft YaHei",system-ui,sans-serif;color:#201f1b;background:#faf8f0;--red:#e83e24;--line:2px solid #201f1b}button,input,select{font:inherit;color:inherit;border:var(--line);background:#fffdf7;border-radius:8px;padding:7px 14px}button,select{cursor:pointer}button:hover,summary:hover{color:var(--red)}button.active,.go{background:#201f1b;color:white}a{text-decoration:none;color:inherit}a:hover{color:var(--red)}.wrap{width:min(1160px,91%);margin:auto}header{background:#faf8f0f7;border-bottom:var(--line);position:sticky;top:0;z-index:5}nav,.flex,.tabs,.logo{display:flex;align-items:center;gap:12px}nav{height:72px;justify-content:space-between}.logo{font-size:21px;font-weight:950;letter-spacing:-1px}.logo i,.num{background:var(--red);color:white;display:inline-block;transform:skew(-9deg);font:bold italic 20px/34px Arial;text-align:center;padding:0 10px;border-radius:4px}.links{display:flex;gap:34px;font-weight:700;font-size:15px}.go{padding:8px 18px;border-radius:7px;font-weight:bold}.go:hover{background:var(--red);color:white}.hero{border-bottom:var(--line);background:#ffdb50;overflow:hidden}.hero .wrap{position:relative;min-height:375px;display:flex;align-items:center}.art{width:59%;position:absolute;right:-4%;top:50%;transform:translateY(-50%)}.copy{z-index:1;padding:42px 0}.eyebrow{font:900 13px/1.4 Consolas,monospace;letter-spacing:2px}h1{font-size:clamp(60px,7.2vw,100px);line-height:1.12;letter-spacing:-5px;margin:14px 0;font-weight:1000;transform:skew(-7deg);-webkit-text-stroke:2px}h1 b{color:var(--red)}.copy p{font-weight:650;font-size:18px;margin:0 0 24px}.cta{display:inline-flex;background:var(--red);color:white;font-weight:bold;border:var(--line);padding:10px 21px;box-shadow:4px 4px #201f1b;border-radius:7px;gap:24px}.cta:hover{transform:translate(2px,2px);color:white;box-shadow:2px 2px #201f1b}.textlink{margin-left:24px;font-weight:800;border-bottom:2px solid}
+section{padding:44px 0;border-bottom:1px solid #c2bcab}.flex{justify-content:space-between;flex-wrap:wrap}h2{margin:0;font-size:31px;letter-spacing:-1px;display:flex;gap:14px;align-items:center}h3{margin:0;font-size:20px}.tabs{flex-wrap:wrap;gap:7px}.tabs button{font-weight:650;font-size:15px}p{margin:10px 0;color:#49473f}.rules{margin:12px 0 20px}.filter{margin-bottom:18px}.filter button{border:0;border-radius:20px;padding:5px 14px;background:transparent}.filter button.active{background:#201f1b}input{width:220px;padding:7px 12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card,details,.panel{background:#fffef9;border:var(--line);border-radius:11px;padding:20px;box-shadow:3px 3px #201f1b}.card{border-top:6px solid var(--accent,#201f1b);position:relative}.card .flex{justify-content:start;gap:13px}.code{font:bold italic 25px/50px Arial;background:var(--light);color:#201f1b;border:var(--line);border-radius:8px;min-width:54px;padding:0 8px;text-align:center}.cost{margin-left:auto;font-size:14px;font-weight:800}.cost:before{content:'◆';color:#dc4328;margin-right:4px}.card p{font-size:15px;margin-bottom:0}.note{font-size:14px;color:#676458;margin-top:18px}summary{cursor:pointer;font-weight:bold;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary:after{content:'＋';margin-left:auto}details[open] summary:after{content:'－'}details{margin-top:14px;padding:14px 19px;box-shadow:none}details b,.red{color:#bf321e}.panel{margin-top:18px;background:#fff1bb}.panel .tabs{gap:14px}#result{margin:15px 0 0;font-weight:bold}.tag{font:700 15px Consolas,monospace;background:#ffdf64;padding:5px 8px;border-radius:4px}.stack{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}.comic{background:#22211d;color:white;border:var(--line);padding:20px;border-radius:10px}.comic strong{color:#ffdb50;font:italic bold 23px/1.6 Consolas,monospace;display:block;margin-bottom:10px}.comic p{color:#e5e2d8;font-size:15px}.comic em{font-style:normal;color:#ffdb50}footer{padding:32px 0}.timeline{margin-top:16px}.row{display:flex;gap:18px;padding:14px 0;border-bottom:1px dashed #bcb7a9}.row b{min-width:98px;color:#b32c19;font-family:Consolas,monospace;font-size:18px}select{max-width:100%}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #4488dd}
+@media(max-width:950px){.grid{grid-template-columns:1fr 1fr}.links{gap:15px}.copy p{font-size:15px}.art{width:53%}.hero .wrap{min-height:310px}}
+@media(max-width:730px){header{position:static}html{scroll-padding-top:10px}nav{height:auto;flex-wrap:wrap;padding:12px 0;gap:10px}.links{order:3;width:100%;overflow:auto;gap:19px;font-size:14px;white-space:nowrap}.go{padding:5px 12px}.hero .wrap{display:block}.copy{padding:26px 0 0}.art{position:relative;width:108%;right:4%;transform:none;display:block;margin:-3% 0 -4%}.grid,.stack{grid-template-columns:1fr}section{padding:28px 0}.tabs{gap:4px}.tabs button{padding:6px 10px;font-size:14px}.filter input{width:100%}h2{font-size:27px}.row{gap:8px}.row b{min-width:75px;font-size:15px}.textlink{margin-left:16px}.card{padding:16px}.copy p{margin-bottom:16px}h1{letter-spacing:-3px}.panel .tabs{display:grid;grid-template-columns:1fr auto 1fr;gap:7px}.panel select{min-width:0;padding:6px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:730px){.art{margin:12px 0 0}}
+#editionBox{display:block;margin-top:14px;font-size:14px;font-weight:700}#editionBox[hidden]{display:none}#edition{padding:4px 9px}.code{font-size:clamp(19px,2vw,25px)}.panel .tabs:first-child{display:flex;flex-wrap:wrap}
+</style>
+<header><nav class="wrap"><a class="logo" href="/"><i>✦</i> 搓手游戏</a><a class="go" href="https://cuoshou-duel.deploy01.workers.dev/online.html" target="_blank" rel="noopener">Cloudflare 联机 ↗</a></nav></header>
+<script>const ed=8;
+function catalog(v){
+ const list=[],III=v===3,hit=III?'使对方生命减半（向下取整）':'击杀对方',fail=III?'自己生命减半（向下取整）':'自己出局'
+ function add(id,name,cost,cat,desc){list.push({id,name,cost,cat,desc})}
+ add('g','集气',0,'经济','获得 1 气。'+(v?'若被掏成功，本轮不加气。':''))
+ if(v)add('τ','掏',0,'经济','指定一人。对方出 g，夺走本次 1 气。'+(v===1?'否则自己 −1 气，负气出局。':'否则不扣气，遇到 c 按剁结算。'))
+ if(v>=2){
+ add('c','剁',0,'经济','有人对你出 τ，若其有气就转给你 1 气，否则你 +2 气。按掏你的人分别计算。')
+ add('m','膜拜',0,'经济',III||ed<7?'指定一人。膜到任意防御 +1 气，反弹 +2 气。两人互膜各 +1 气。':'指定一人。膜到 d1～3 分别 +1/2/3 气，b1～3 分别 +2/4/6 气。回路内每人获得（人数−1）气，膜到 it 出局。')}
+ if(III)add('revive','复活','2, 2, 3…','生命','生命 +1。第 n 次花 max(2,n) 气，受伤不会重置次数。要在出局前使用。')
+ for(let i=1;i<=[1,3,6,6][v];i++)add('a'+i,i===5?'攻击 · 掉！':'攻击 '+i,i,'攻击','指定一人，命中'+(III?'造成 '+i+' 点伤害。':'即击杀。')+(i===5?'做砍的动作，喊「掉！」':'对攻同级抵消，高级压制低级。'))
+ if(v>=2)add('x','全场攻击','人数−1','攻击','仅限至少 3 人存活。对每名对手发动 1.5 级攻击，'+(III?'每人受到 1 点伤害，反弹叠加。':'命中即击杀。')+'分路结算。')
+ for(let i=1;i<=[1,2,3,3][v];i++){
+ let max=v===0?1:v===1&&i===2?3:2*i
+ add('d'+i,'防御 '+i,v===1&&i===2?2:i-1,'防御','挡住所有指向你的 '+(max===1?'a1':'a1～a'+max)+(v>=2?' 和 x':'')+'。'+(v===0?'不能连续出四轮。':i===3?'小心被 p 劈。':'超出范围的攻击会穿透。'))}
+ if(v>=2){
+ for(let i=1;i<=3;i++)add('b'+i,'反弹 '+i,i,'反弹','反弹指向你的 a1～a'+2*i+' 和 x。'+(III?'攻击者承受原伤害。':'攻击者出局。')+'小心 s 和 p。')
+ add('s','剪刀',0,'特殊',(III?'针对所有出 b 的人，逐一':'针对所有反弹者和吃类玩家，逐一')+hit+'。')
+ if(III||ed>=4)add('r','石头',!III&&ed===4?1:0,'特殊',(!III&&ed<6?'针对全体。':'指定至多两人。')+'对出 s 的目标，'+hit+'。')
+ add('p','劈',0,'特殊','指定一人。对方出 b 或 d 则'+hit+'；否则'+fail+'。')
+ add('cl','鼓掌',0,'特殊','指定一人。对方出 τ 或 m 则'+hit+'；否则'+fail+'。')
+ add('t','点赞',0,'特殊','指定一人。对方出 g，将其气数清零（含本次），自己 +1 气。否则'+fail+'。')
+ if(!III&&ed===8)add('it','倒赞',0,'特殊','嘲讽性空过。所有对你出 m 的玩家出局。猜错不自损，但不能防攻击。')}
+ if(v===2){
+ const shield='吃掉指向你的攻击费用，每个 x 算 1 气。全场免出局，剪刀、石头击杀及同吃同死除外。'
+ if(ed===0)add('e','吃',2,'吃类','收走全场 g 的收益，τ 正常结算。'+shield+'怕 s。')
+ else{
+ add('black-e','黑吃',2,'吃类','收走全场 g 的收益。'+(ed>=3?'另打断 τ、m 的结算，每名出 τ 或 m 的玩家再给你带来 1 气。':'τ 正常结算。')+'不防攻击，怕 s。同色同死。')
+ add('white-e','白吃',ed===1?2:3,'吃类',shield+'不吃 g，怕 s。同色同死。')
+ }
+ if(ed===7)list.find(x=>x.id==='m').desc=list.find(x=>x.id==='m').desc.replace('，膜到 it 出局','')
+ }
+ return list
+}
+</script><style>
+#arena article{border:var(--line);border-radius:16px;padding:clamp(10px,2vw,26px);background:white;box-shadow:5px 5px #201f1b}
+#arena .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+#arena .seat{flex:1;min-width:110px;background:#f3f0e6;padding:10px;border-radius:8px;text-align:center}
+#arena .seat.dummy{background:#ffdb60}
+#arena .seat strong{display:block;font-size:21px}
+#arena .moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,45%),1fr));gap:5px}
+#arena button{padding:6px;font-size:14px}
+#arena button:disabled{opacity:.42;cursor:default;color:inherit}
+#arena #fire{background:#d6351e;color:white;padding:9px 24px;font-weight:bold}
+#record{max-height:300px;overflow:auto;font-size:14px}
+#record div{padding:9px 0;border-top:1px solid #ccc}
+#arena select{padding:5px}
+</style>
+<style>
+#arena{max-width:800px;margin:auto}#arena [hidden]{display:none}
+#arena input{max-width:100%}#arena .seat{overflow-wrap:anywhere}
+#arena #create,#arena #join{padding:9px 18px;font-weight:bold}
+#arena #create{background:#ffdb50}#arena #join{background:#201f1b;color:white}
+#arena #pin{letter-spacing:4px;background:#ffdb50;padding:3px 10px}
+#arena #lobby{background:linear-gradient(110deg,#fffefa 65%,#fff1bb)}
+#arena #warn{color:#b22;font-weight:bold}
+</style>
+<script src="/qr.js"></script><style>#qr svg{max-width:100%;height:auto}#invite{background:#fff6d5;padding:14px;margin-top:14px;border-radius:10px}#arena #link,#arena #addr{width:100%}#net{color:#19684e;font-weight:bold}</style><main class="wrap"><section id="arena">
+<div class="eyebrow">搓手游戏 II　/　2.3.1　·　联机 0.2.1 · Render</div>
+<h2 style="margin:10px 0 20px">联机混战</h2>
+<div class="flex"><span id="net">连接中…</span><small>Render · WebSocket</small></div><article id="lobby">
+<label>昵称　<input id="nick" maxlength="12" placeholder="选填，最多 12 字"></label>
+<div class="bar">总人数<select id="size" aria-label="总人数"><option value="2">2 人</option><option value="3">3 人</option><option value="4">4 人</option><option value="5">5 人</option><option value="6">6 人</option></select>满员自动开局</div><h3 style="margin-top:24px">邀请朋友</h3>
+<p>创建房间，把六位房间号发给对方。</p><button id="create">创建房间 ↗</button>
+<hr style="border:0;border-top:1px dashed #aaa;margin:24px 0">
+<h3>已有房间号？</h3>
+<div class="bar"><input id="code" maxlength="6" inputmode="numeric" aria-label="房间号" placeholder="六位房间号"><button id="join">加入房间</button></div>
+</article>
+<article id="room" hidden>
+<div class="flex"><h3>房间 <span id="pin"></span></h3><button id="leave">退出房间</button></div>
+<div id="invite"><b>扫码加入本房间</b><div id="qr"></div><input id="link" readonly aria-label="邀请链接"><p id="help"></p><input id="addr" hidden></div><div class="bar" id="seats"></div>
+<h3 id="status" aria-live="polite"></h3>
+<button class="go" hidden id="again">再来一局</button><p id="last"></p>
+<div id="controls"><div id="choices" class="moves"></div><p id="hint"></p><div id="aim" class="bar"></div><button id="fire">锁定出招</button></div>
+<div id="record"></div>
+</article><p id="warn" role="alert"></p>
+<p class="note">每人 0 气开局，所有存活玩家锁定后公开动作。至少 3 人存活时可追加第二路攻击，或花存活人数减一的气出 x。全员同意后原房重开。连续一小时无人出招，房间自动关闭。</p>
+</section></main>
+<script>
+const $=id=>document.getElementById(id),moves=catalog(2)
+let session=JSON.parse(sessionStorage.getItem('duel021')||'null'),state,busy=false,choice='g',timer
+const label=k=>(k+1)+'号 '+state.players[k]
+function select(id){
+ choice=id
+ for(const b of $('choices').children)b.classList.toggle('active',b.dataset.id===id)
+ $('hint').textContent=moves.find(m=>m.id===id).desc
+ $('aim').replaceChildren()
+ const {alive,i,energy}=state
+ if(!id.startsWith('a')&&!['r','τ','m','p','cl','t'].includes(id))return
+ const targets=alive.filter(k=>k!==i)
+ function list(name,options){
+  const s=document.createElement('select')
+  s.id=name;s.setAttribute('aria-label',({first:'第一目标',second:'追加动作',other:'第二目标'})[name])
+  for(const [v,t] of options)s.add(new Option(t,v))
+  $('aim').append(s);return s
+ }
+ const first=list('first',targets.map(k=>[k,label(k)]))
+ const max=id==='r'?1:id.startsWith('a')?Math.min(6,energy[i]-Number(id[1])):0
+ if(targets.length<2||max<1)return
+ const second=list('second',[[0,'不追加'],...Array.from({length:max},(_,k)=>[k+1,id==='r'?'再砸一人':'追加 a'+(k+1)])])
+ first.onchange=second.onchange=()=>{
+  $('other')?.remove()
+  if(+second.value)list('other',targets.filter(k=>k!==+first.value).map(k=>[k,label(k)]))
+ }
+}
+function selected(){
+ let move=choice,aim=[]
+ if($('first'))aim.push(+$('first').value)
+ if($('other')){aim.push(+$('other').value);if(move!=='r')move+=$('second').value}
+ return {move,aim}
+}
+function describe({move,aim}){
+ return aim.length?aim.map((k,l)=>(move.startsWith('a')?'a'+move[l+1]:move)+' → '+(k+1)+'号').join(' ＋ '):move
+}
+for(const m of moves){
+ const b=document.createElement('button')
+ b.dataset.id=m.id;b.onclick=()=>select(m.id);$('choices').append(b)
+}
+function paint(s){
+ const {i,players,energy,round,match,result,mine,ready,log,size,alive,votes}=s
+ const fresh=state?.match!==match||state?.round!==round||state?.players.length!==players.length
+ state=s
+ $('lobby').hidden=true;$('room').hidden=false;$('pin').textContent=s.code
+ const waiting=players.length<size
+ $('seats').replaceChildren(...players.map((name,k)=>{
+  const d=document.createElement('div');d.className='seat'
+  if(i===k)d.style.background='#ffdb60'
+  d.textContent=label(k)+(i===k?'（你）':'')
+  const b=document.createElement('strong')
+  b.textContent=alive.includes(k)?energy[k]+' 气':'出局'
+  d.append(b,ready[k]?'已锁定':votes.includes(k)?'已准备':'');return d
+ }))
+ $('status').textContent=result?(result==='退出'?'有人离开，房间已关闭':result==='平局'?'平局':+result===i?'你赢了！':label(+result)+' 获胜'):
+ waiting?'等待加入 · '+players.length+' / '+size+' 人，满员自动开局':'第 '+match+' 局 · 第 '+round+' 回合 · '+(!alive.includes(i)?'已出局，观战中':mine?'已锁定 '+describe(mine):'请选择动作')
+ $('controls').hidden=!!(result||mine||waiting||!alive.includes(i))
+ $('leave').textContent=result?'返回大厅':'退出房间'
+ $('again').hidden=!result||result==='退出'||s.closed
+ $('again').textContent=(votes.includes(i)?'等待其他人':'再来一局')+' · '+votes.length+'/'+size
+ $('again').disabled=votes.includes(i)
+ if(!result&&!waiting&&fresh&&alive.includes(i)){
+  moves.forEach((m,k)=>{
+   const b=$('choices').children[k],cost=m.id==='x'?alive.length-1:m.cost
+   b.hidden=m.id==='x'&&alive.length<3
+   b.textContent=m.id+' '+m.name+' · '+cost;b.disabled=cost>energy[i]
+  })
+  select('g')
+ }
+ const lines=log.map(r=>'第 '+r.round+' 轮　'+r.actions.map((a,k)=>(r.ids[k]+1)+'号 '+describe(a)+'（'+(r.D[k]?'出局':r.F[k]+' 气')+'）').join('　'))
+ $('last').textContent=lines.shift()||''
+ $('record').replaceChildren(...lines.map(l=>{const d=document.createElement('div');d.textContent=l;return d}))
+}
+
+let socket
+const invited=new URLSearchParams(location.search).get('room')
+if(/^\d{6}$/.test(invited)){
+ $('code').value=invited
+ if(session?.code!==invited)session=null
+}
+function reset(){sessionStorage.removeItem('duel021');location.replace('/')}
+function send(op){
+ if(socket.readyState!==1){$('warn').textContent='尚未连接服务器';return}
+ socket.send(JSON.stringify({op,code:$('code').value.trim(),nick:$('nick').value,...session,size:+$('size').value,match:state?.match,round:state?.round,...(op==='play'?selected():{})}))
+ if(op==='leave')reset()
+}
+function connect(){
+ socket=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/socket')
+ socket.onopen=()=>{
+  $('net').textContent='● 已连接';$('warn').textContent=''
+  if(session)send('state')
+ }
+ socket.onclose=()=>{
+  $('net').textContent='连接断开，正在重连…'
+  clearTimeout(timer);timer=setTimeout(connect,2500)
+ }
+ socket.onmessage=e=>{
+  const s=JSON.parse(e.data)
+  if(s.error){
+   if(s.expired){session=null;sessionStorage.removeItem('duel021');$('room').hidden=true;$('lobby').hidden=false}
+   $('warn').textContent=s.error;return
+  }
+  session={code:s.code,token:s.token}
+  sessionStorage.setItem('duel021',JSON.stringify(session))
+  $('warn').textContent='';paint(s)
+  $('invite').hidden=s.players.length===s.size
+  renderQR()
+ }
+}
+function renderQR(){
+ const manual=$('addr').value.trim()
+ const host=['127.0.0.1','localhost'].includes(location.hostname)
+ const origin=manual||(host?state.publicUrl:location.origin)
+ $('qr').replaceChildren();$('link').value='';$('link').hidden=true
+ try{
+  const url=new URL(origin)
+  if(!['http:','https:'].includes(url.protocol)||['127.0.0.1','localhost'].includes(url.hostname)||url.username||url.password)throw Error()
+  const link=url.origin+'/?room='+state.code
+  const qr=qrcode(0,'M');qr.addData(link);qr.make()
+  $('qr').innerHTML=qr.createSvgTag(5,20)
+  $('link').value=link;$('link').hidden=false
+  $('help').textContent='扫码后填写昵称，点击加入房间。'+(url.protocol==='http:'?' 当前链接未加密，仅分享给信任的朋友。':'')
+ }catch{$('help').textContent='请使用公网网址生成邀请二维码。'}
+}
+$('addr').oninput=renderQR
+$('link').onclick=()=> $('link').select()
+connect()
+
+$('create').onclick=()=>send('create')
+$('join').onclick=()=>send('join')
+$('fire').onclick=()=>send('play')
+$('again').onclick=()=>send('again')
+$('leave').onclick=()=>{if(state.result==='退出'||state.result&&state.closed)return reset()
+ if(!state.result&&state.alive.includes(state.i)&&!confirm('退出会结束本房间的对战，确定退出？'))return
+ send('leave')}
+</script></html>

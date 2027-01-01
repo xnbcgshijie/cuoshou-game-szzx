@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: cuoshou-szzx-021
+    runtime: node
+    region: singapore
+    plan: free
+    branch: render-021
+    rootDir: game
+    buildCommand: npm ci --ignore-scripts
+    startCommand: node server.mjs
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
